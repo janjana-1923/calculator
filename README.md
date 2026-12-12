@@ -1,6 +1,6 @@
-# Addition API
+# Calculator API
 
-A FastAPI project that performs addition only.
+A FastAPI project that performs addition and subtraction.
 
 ## Project structure
 
@@ -10,12 +10,15 @@ calculator/
 │   ├── api/
 │   │   └── v1/
 │   │       ├── endpoints/
-│   │       │   └── addition.py    # HTTP routes
+│   │   │   ├── addition.py    # Addition HTTP routes
+│   │   │   └── subtraction.py # Subtraction HTTP routes
 │   │       └── router.py          # Versioned route registry
 │   ├── schemas/
-│   │   └── addition.py            # Request and response models
+│   │   ├── addition.py            # Addition request and response models
+│   │   └── subtraction.py         # Subtraction request and response models
 │   ├── services/
-│   │   └── addition.py            # Addition logic
+│   │   ├── addition.py            # Addition logic
+│   │   └── subtraction.py         # Subtraction logic
 │   └── main.py                    # FastAPI application
 ├── tests/
 │   └── test_addition.py
@@ -66,6 +69,32 @@ Pass the values as query parameters. Response:
 
 ```json
 {"result": 5.0}
+```
+
+## Subtraction endpoints
+
+Both endpoints are under `/api/v1`.
+
+### `GET /api/v1/subtract?a=5&b=3`
+
+Pass the values as query parameters. Response:
+
+```json
+{"result": 2.0}
+```
+
+### `POST /api/v1/subtract`
+
+Send the values in a JSON request body:
+
+```json
+{"a": 5, "b": 3}
+```
+
+Response:
+
+```json
+{"result": 2.0}
 ```
 
 ### `POST /api/v1/add`

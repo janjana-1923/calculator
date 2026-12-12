@@ -1,4 +1,4 @@
-"""Application entry point for the addition API."""
+"""Application entry point for the calculator API."""
 
 from fastapi import FastAPI
 from fastapi.responses import Response
@@ -7,17 +7,18 @@ from app.api.v1.router import api_router
 from app.schemas.addition import AdditionRequest, AdditionResponse
 from app.services.addition import add
 
-app = FastAPI(title="Addition API", description="An API for addition only.", version="1.0.0")
+app = FastAPI(title="Calculator API", description="An API for addition and subtraction.", version="1.0.0")
 app.include_router(api_router)
 
 
 @app.get("/", tags=["root"], summary="API welcome page")
 def root() -> dict[str, str]:
-    """Show where to find the API documentation and addition endpoint."""
+    """Show where to find the API documentation and calculator endpoints."""
     return {
-        "message": "Welcome to the Addition API",
+        "message": "Welcome to the Calculator API",
         "docs": "/docs",
         "addition_endpoint": "/api/v1/add",
+        "subtraction_endpoint": "/api/v1/subtract",
     }
 
 

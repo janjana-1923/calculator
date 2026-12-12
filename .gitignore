@@ -9,7 +9,7 @@ build/
 .venv/
 venv/
 env/
-test/*
+test/*  
 
 # Test, coverage, and type-checker caches
 .pytest_cache/
